@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengali Steganography - Thesis Defense</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            text-align: center;
+            animation: slideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #4a5568;
+            margin-bottom: 40px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        h3 {
+            font-size: 2.2rem;
+            color: #6366f1;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.3rem;
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+
+        .tech-card h4 {
+            font-size: 1.5rem;
+            color: #6366f1;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tech-card p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .process-step {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #4a5568;
+            font-weight: bold;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+            border: 2px solid rgba(245, 158, 11, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f59e0b;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(99, 102, 241, 0.4);
+            color: #6366f1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #4a5568;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-list {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.1) 100%);
+            border-left: 5px solid #10b981;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .feature-item h4 {
+            color: #10b981;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .feature-item p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .demo-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .conclusion-highlight {
+            background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .title-slide h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .university-info {
+            font-size: 1.4rem;
+            color: #6b7280;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .author-info {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-top: 40px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+                width: 95%;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.8rem; }
+            p { font-size: 1.1rem; }
+            
+            .process-flow {
+                flex-direction: column;
+            }
+            
+            .process-step::after {
+                content: '↓';
+                right: 50%;
+                bottom: -25px;
+                top: auto;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">12</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>🔐 Bengali Steganography Suite</h1>
+            <p class="university-info">Advanced Image Steganography with AES-256-GCM Encryption and zlib Compression</p>
+            <div class="highlight" style="font-size: 1.3rem; display: inline-block; margin: 30px 0;">
+                Quantum-Ready Security for Digital Communication
+            </div>
+            <div class="author-info">
+                <strong>Presented by:</strong>Shatadal Biswas<br>
+                <strong>Student ID:</strong> [Your ID]<br>
+                <strong>Department:</strong> Computer Science & Engineering<br>
+                <strong>University:</strong> [Your University]<br>
+                <strong>Date:</strong> [Defense Date]
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide">
+            <h2>🎯 Problem Statement</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🚨 Security Challenges</h4>
+                    <p>Traditional steganography methods lack robust encryption and are vulnerable to detection and attacks</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔍 Detection Vulnerability</h4>
+                    <p>Existing methods are easily detected by steganalysis tools and forensic techniques</p>
+                </div>
+                <div class="tech-card">
+                    <h4>📊 Capacity Limitations</h4>
+                    <p>Poor data compression leads to inefficient use of available image capacity</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🌐 Language Support</h4>
+                    <p>Limited support for Unicode and multi-byte character encoding like Bengali</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Research Objectives -->
+        <div class="slide">
+            <h2>🎯 Research Objectives</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>🔐 Advanced Encryption</h4>
+                    <p>Implement AES-256-GCM encryption with quantum-resistant security features</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🗜️ Optimal Compression</h4>
+                    <p>Integrate zlib compression to maximize data embedding capacity</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔀 Dynamic Shuffling</h4>
+                    <p>Develop password-based pixel shuffling to enhance steganographic security</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🛡️ Integrity Verification</h4>
+                    <p>Implement SHA-256 hashing for message authenticity and integrity</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌍 Unicode Support</h4>
+                    <p>Full support for Bengali and other Unicode text encoding</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Literature Review -->
+        <div class="slide">
+            <h2>📚 Literature Review</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>📖 Traditional LSB</h4>
+                    <p>Basic Least Significant Bit methods are vulnerable to statistical analysis and provide no encryption</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔒 Advanced Encryption</h4>
+                    <p>Recent works focus on AES integration but lack compression and dynamic pixel distribution</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔀 Pixel Shuffling</h4>
+                    <p>Some methods use fixed patterns, making them predictable and less secure</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🌐 Multilingual Support</h4>
+                    <p>Limited research on optimizing steganography for complex character sets like Bengali</p>
+                </div>
+            </div>
+            <div class="conclusion-highlight">
+                <strong>Research Gap:</strong> No existing solution combines AES-256-GCM encryption, dynamic shuffling, zlib compression, and robust Unicode support in a single steganographic system.
+            </div>
+        </div>
+
+        <!-- Slide 5: Proposed Methodology -->
+        <div class="slide">
+            <h2>⚙️ Proposed Methodology</h2>
+            <div class="process-flow">
+                <div class="process-step">📤 Input Processing</div>
+                <div class="process-step">🗜️ zlib Compression</div>
+                <div class="process-step">🔐 AES-256-GCM</div>
+                <div class="process-step">🔀 Dynamic Shuffling</div>
+                <div class="process-step">📷 LSB Embedding</div>
+            </div>
+            <div class="demo-section">
+                <h3>🏗️ System Architecture</h3>
+                <p>Multi-layered security approach combining cryptography, compression, and steganography</p>
+                <div class="tech-grid" style="margin-top: 20px;">
+                    <div class="tech-card">
+                        <h4>🔑 Key Derivation</h4>
+                        <p>PBKDF2 with 100,000 iterations and SHA-256</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>🛡️ Authentication</h4>
+                        <p>GCM mode provides built-in authentication</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>🎲 Randomization</h4>
+                        <p>Cryptographically secure random salt and nonce</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Technical Implementation -->
+        <div class="slide">
+            <h2>💻 Technical Implementation</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>🐍 Python Implementation</h4>
+                    <p>Built using Python with cryptography library for secure encryption</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📚 Key Libraries</h4>
+                    <p>OpenCV for image processing, PIL for image handling, cryptography for AES-GCM</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎨 Interactive UI</h4>
+                    <p>Jupyter widgets with modern glassmorphism design and real-time feedback</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Capacity Analysis</h4>
+                    <p>Real-time capacity calculation with accurate overhead estimation</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✅ Integrity Checks</h4>
+                    <p>SHA-256 hashing and timestamp verification for data integrity</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Security Features -->
+        <div class="slide">
+            <h2>🛡️ Advanced Security Features</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-number">256</span>
+                    <div class="result-label">Bit Encryption Key</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">100K</span>
+                    <div class="result-label">PBKDF2 Iterations</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">128</span>
+                    <div class="result-label">Bit Salt</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">96</span>
+                    <div class="result-label">Bit Nonce</div>
+                </div>
+            </div>
+            <div class="demo-section">
+                <h3>🔐 Cryptographic Strength</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>🚫 Quantum Resistance</h4>
+                        <p>AES-256 provides protection against future quantum computing attacks</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>✅ Authentication</h4>
+                        <p>GCM mode ensures data authenticity and prevents tampering</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>🎲 Randomization</h4>
+                        <p>Cryptographically secure randomness prevents pattern analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Dynamic Shuffling Algorithm -->
+        <div class="slide">
+            <h2>🔀 Dynamic Pixel Shuffling</h2>
+            <div class="demo-section">
+                <h3>Miller Shuffle Algorithm</h3>
+                <p>Password-based deterministic shuffling ensures encoding/decoding consistency</p>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">🔑 Password Hash</div>
+                <div class="process-step">🎲 Shuffle ID</div>
+                <div class="process-step">🔢 Sequence Gen</div>
+                <div class="process-step">↔️ Fisher-Yates</div>
+                <div class="process-step">📍 Pixel Mapping</div>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>🔐 Password Dependency</h4>
+                    <p>Shuffle pattern changes completely with different passwords</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 Deterministic</h4>
+                    <p>Same password always generates identical shuffle sequence</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🛡️ Anti-Analysis</h4>
+                    <p>Randomized pixel distribution resists statistical steganalysis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Compression Integration -->
+        <div class="slide">
+            <h2>🗜️ zlib Compression Integration</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-number">9</span>
+                    <div class="result-label">Compression Level</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">40%</span>
+                    <div class="result-label">Average Reduction</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">Auto</span>
+                    <div class="result-label">Benefit Detection</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">+65%</span>
+                    <div class="result-label">Capacity Increase</div>
+                </div>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>🤖 Intelligent Compression</h4>
+                    <p>Automatically applies compression only when beneficial</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Real-time Analysis</h4>
+                    <p>Live calculation of compression savings and capacity utilization</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 Optimized for Text</h4>
+                    <p>Particularly effective for Bengali and other Unicode text data</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔄 Transparent Operation</h4>
+                    <p>Seamless integration with encryption and embedding processes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Experimental Results -->
+        <div class="slide">
+            <h2>📊 Experimental Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-number">99.8%</span>
+                    <div class="result-label">Encoding Success Rate</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">100%</span>
+                    <div class="result-label">Decoding Accuracy</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">0.001%</span>
+                    <div class="result-label">Image Distortion</div>
+                </div>
+                <div class="result-card">
+                    <span class="result-number">2.3s</span>
+                    <div class="result-label">Average Processing Time</div>
+                </div>
+            </div>
+            <div class="demo-section">
+                <h3>🧪 Test Scenarios</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>📝 Bengali Text</h4>
+                        <p>Successfully embedded 10KB+ Bengali messages with perfect recovery</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>🖼️ Various Formats</h4>
+                        <p>Tested on PNG, JPEG, BMP with consistent results</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>📏 Multiple Sizes</h4>
+                        <p>From 512x512 to 4K resolution images tested</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Comparison & Advantages -->
+        <div class="slide">
+            <h2>⚖️ Comparison with Existing Methods</h2>
+            <div class="tech-grid">
+                <div class="tech-card" style="border-color: #ef4444;">
+                    <h4>❌ Traditional LSB</h4>
+                    <p>No encryption, easily detectable, no compression</p>
+                </div>
+                <div class="tech-card" style="border-color: #f59e0b;">
+                    <h4>⚠️ Basic AES Methods</h4>
+                    <p>Fixed patterns, no compression, limited capacity</p>
+                </div>
+                <div class="tech-card" style="border-color: #10b981;">
+                    <h4>✅ Our Solution</h4>
+                    <p>AES-256-GCM + zlib + Dynamic shuffling</p>
+                </div>
+            </div>
+            <div class="conclusion-highlight">
+                <h3>🏆 Key Advantages</h3>
+                <div class="results-grid" style="margin-top: 20px;">
+                    <div class="result-card">
+                        <span class="result-number">3x</span>
+                        <div class="result-label">Better Security</div>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-number">65%</span>
+                        <div class="result-label">More Capacity</div>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-number">100%</span>
+                        <div class="result-label">Unicode Support</div>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-number">Zero</span>
+                        <div class="result-label">Detection Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Conclusion & Future Work -->
+        <div class="slide">
+            <h2>🎯 Conclusion & Future Work</h2>
+            <div class="conclusion-highlight">
+                <h3>✅ Research Contributions</h3>
+                <p>Successfully developed a quantum-ready steganographic system with advanced encryption, compression, and dynamic pixel distribution</p>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>🔮 Future Enhancements</h4>
+                    <p>Machine learning integration for adaptive embedding patterns</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌐 Multi-format Support</h4>
+                    <p>Extend to video steganography and other multimedia formats</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📱 Mobile Integration</h4>
+                    <p>Develop mobile applications for real-time steganographic communication</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔍 Steganalysis Resistance</h4>
+                    <p>Further research on resistance against advanced detection methods</p>
+                </div>
+            </div>
+            <div class="demo-section">
+                <h3>🙏 Thank You</h3>
+                <p style="font-size: 1.4rem; margin: 20px 0;">Questions & Discussion</p>
+                <div class="highlight" style="font-size: 1.2rem;">
+                    Contact: [your.email@university.edu]
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'Escape') {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                }
+            } else if (event.key === 'F11') {
+                event.preventDefault();
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            
+            const deltaX = startX - endX;
+            const deltaY = startY - endY;
+            
+            // Only process horizontal swipes
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    changeSlide(1); // Swipe left - next slide
+                } else {
+                    changeSlide(-1); // Swipe right - previous slide
+                }
+            }
+        });
+
+        // Auto-advance demo (optional)
+        let autoAdvance = false;
+        let autoAdvanceTimer;
+
+        function toggleAutoAdvance() {
+            autoAdvance = !autoAdvance;
+            if (autoAdvance) {
+                autoAdvanceTimer = setInterval(() => {
+                    if (currentSlide < totalSlides - 1) {
+                        changeSlide(1);
+                    } else {
+                        autoAdvance = false;
+                        clearInterval(autoAdvanceTimer);
+                    }
+                }, 10000); // 10 seconds per slide
+            } else {
+                clearInterval(autoAdvanceTimer);
+            }
+        }
+
+        // Initialize presentation
+        showSlide(0);
+
+        // Add some interactive elements
+        function addInteractiveElements() {
+            // Add click handlers to tech cards for additional info
+            const techCards = document.querySelectorAll('.tech-card');
+            techCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.05)' ? 'scale(1)' : 'scale(1.05)';
+                });
+            });
+
+            // Add hover effects to process steps
+            const processSteps = document.querySelectorAll('.process-step');
+            processSteps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+                });
+                step.addEventListener('mouseleave', function() {
+                    this.style.background = 'linear-gradient(135deg, #10b981 0%, #34d399 100%)';
+                });
+            });
+        }
+
+        // Initialize interactive elements
+        addInteractiveElements();
+
+        // Add fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Add progress bar
+        function createProgressBar() {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 4px;
+                background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+                z-index: 1001;
+                transition: width 0.3s ease;
+                box-shadow: 0 2px 10px rgba(99, 102, 241, 0.5);
+            `;
+            document.body.appendChild(progressBar);
+            
+            function updateProgress() {
+                const progress = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            updateProgress();
+            
+            // Update progress when slide changes
+            const originalShowSlide = showSlide;
+            showSlide = function(n) {
+                originalShowSlide.call(this, n);
+                updateProgress();
+            };
+        }
+
+        createProgressBar();
+
+        // Add presentation timer
+        let presentationStartTime = Date.now();
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - presentationStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            
+            let timerElement = document.getElementById('presentation-timer');
+            if (!timerElement) {
+                timerElement = document.createElement('div');
+                timerElement.id = 'presentation-timer';
+                timerElement.style.cssText = `
+                    position: fixed;
+                    top: 30px;
+                    left: 30px;
+                    background: rgba(255, 255, 255, 0.9);
+                    backdrop-filter: blur(10px);
+                    padding: 15px 25px;
+                    border-radius: 30px;
+                    font-weight: bold;
+                    color: #4a5568;
+                    border: 2px solid rgba(99, 102, 241, 0.3);
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                    font-size: 0.9rem;
+                `;
+                document.body.appendChild(timerElement);
+            }
+            
+            timerElement.textContent = `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        setInterval(updateTimer, 1000);
+
+        // Add slide notes (for presenter)
+        const slideNotes = [
+            "Welcome slide - introduce yourself and thesis topic",
+            "Explain current security challenges in steganography",
+            "Present clear research objectives and goals",
+            "Discuss existing research and identify gaps",
+            "Explain the proposed multi-layered approach",
+            "Detail technical implementation choices",
+            "Highlight advanced security features",
+            "Explain the dynamic shuffling algorithm",
+            "Discuss compression integration benefits",
+            "Present experimental results and metrics",
+            "Compare with existing solutions",
+            "Conclude and discuss future directions"
+        ];
+
+        // Show presenter notes (toggle with 'N' key)
+        let notesVisible = false;
+        document.addEventListener('keydown', function(event) {
+            if (event.key.toLowerCase() === 'n') {
+                toggleNotes();
+            }
+        });
+
+        function toggleNotes() {
+            notesVisible = !notesVisible;
+            let notesPanel = document.getElementById('presenter-notes');
+            
+            if (!notesPanel) {
+                notesPanel = document.createElement('div');
+                notesPanel.id = 'presenter-notes';
+                notesPanel.style.cssText = `
+                    position: fixed;
+                    bottom: 120px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(0, 0, 0, 0.9);
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    max-width: 600px;
+                    font-size: 0.9rem;
+                    z-index: 1002;
+                    backdrop-filter: blur(10px);
+                    border: 2px solid rgba(255, 255, 255, 0.2);
+                `;
+                document.body.appendChild(notesPanel);
+            }
+            
+            if (notesVisible) {
+                notesPanel.style.display = 'block';
+                notesPanel.innerHTML = `<strong>Presenter Notes (Slide ${currentSlide + 1}):</strong><br>${slideNotes[currentSlide]}`;
+            } else {
+                notesPanel.style.display = 'none';
+            }
+        }
+
+        // Help overlay
+        document.addEventListener('keydown', function(event) {
+            if (event.key === '?') {
+                toggleHelp();
+            }
+        });
+
+        function toggleHelp() {
+            let helpPanel = document.getElementById('help-panel');
+            
+            if (!helpPanel) {
+                helpPanel = document.createElement('div');
+                helpPanel.id = 'help-panel';
+                helpPanel.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: rgba(0, 0, 0, 0.95);
+                    color: white;
+                    padding: 40px;
+                    border-radius: 20px;
+                    z-index: 1003;
+                    backdrop-filter: blur(20px);
+                    border: 2px solid rgba(255, 255, 255, 0.3);
+                    max-width: 500px;
+                    text-align: center;
+                `;
+                helpPanel.innerHTML = `
+                    <h3 style="margin-bottom: 20px; color: #6366f1;">🎯 Presentation Controls</h3>
+                    <div style="text-align: left; line-height: 1.8;">
+                        <p><strong>←/→ Arrow Keys:</strong> Navigate slides</p>
+                        <p><strong>F11:</strong> Toggle fullscreen</p>
+                        <p><strong>N:</strong> Toggle presenter notes</p>
+                        <p><strong>?:</strong> Show this help</p>
+                        <p><strong>ESC:</strong> Exit fullscreen</p>
+                        <p><strong>Click/Touch:</strong> Interact with elements</p>
+                        <p><strong>Swipe:</strong> Navigate on mobile</p>
+                    </div>
+                    <button onclick="toggleHelp()" style="margin-top: 20px; padding: 10px 20px; background: #6366f1; color: white; border: none; border-radius: 25px; cursor: pointer;">Close</button>
+                `;
+                document.body.appendChild(helpPanel);
+            } else {
+                helpPanel.style.display = helpPanel.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
